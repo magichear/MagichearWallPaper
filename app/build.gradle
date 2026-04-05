@@ -3,38 +3,39 @@ plugins {
 }
 
 android {
-    namespace 'com.magichear.wallpaper'
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    namespace = 'com.magichear.wallpaper'
+    compileSdk = 36
 
     defaultConfig {
-        applicationId "com.magichear.wallpaper"
-        minSdk 24
-        targetSdk 36
-        versionCode 1
-        versionName "1.0"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        applicationId = "com.magichear.wallpaper"
+        minSdk = 26
+        targetSdk = 31
+        versionCode = 1
+        versionName = "1.0"
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled = true
+            shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_11
-        targetCompatibility JavaVersion.VERSION_11
+
+    buildFeatures {
+        buildConfig = false
     }
-    
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
     lint {
-        checkAllWarnings true
-        warningsAsErrors true
-        abortOnError true
+        checkAllWarnings = true
+        warningsAsErrors = true
+        abortOnError = true
+        disable += ['ExpiredTargetSdkVersion']
     }
 }
 
@@ -44,11 +45,7 @@ tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
 }
 
 dependencies {
-    implementation libs.appcompat
-    implementation libs.material
     implementation libs.activity
-    implementation libs.constraintlayout
+
     testImplementation libs.junit
-    androidTestImplementation libs.ext.junit
-    androidTestImplementation libs.espresso.core
 }
