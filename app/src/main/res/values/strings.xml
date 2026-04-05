@@ -1,17 +1,15 @@
 <resources>
-    <string name="app_name">壁纸切换</string>
-    <string name="folder_not_selected">尚未选择图片文件夹</string>
-    <string name="folder_selected">当前文件夹：%1$s</string>
-    <string name="button_choose_folder">选择或修改文件夹</string>
-    <string name="button_change_wallpaper">切换壁纸</string>
-    <string name="toast_select_folder_first">请先选择图片文件夹</string>
+    <string name="app_name">MagichearWallPaper</string>
+    <string name="toast_select_folder_first">请长按应用图标并选择“设置图片文件夹”</string>
     <string name="toast_folder_saved">文件夹已保存</string>
+    <string name="toast_folder_save_failed">文件夹保存失败，请重试</string>
     <string name="toast_permission_denied">读取图片权限被拒绝</string>
     <string name="toast_no_images">文件夹中没有可用的 JPEG/PNG 图片</string>
     <string name="toast_wallpaper_changed">壁纸切换成功</string>
-    <string name="toast_wallpaper_changed_with_name">壁纸已切换：%1$s</string>
     <string name="toast_set_wallpaper_failed">设置壁纸失败，请检查权限或文件可读性</string>
     <string name="toast_folder_invalid">文件夹无效或不可访问，请重新选择</string>
     <string name="shortcut_change_wallpaper_short">切换壁纸</string>
     <string name="shortcut_change_wallpaper_long">随机切换壁纸</string>
+    <string name="shortcut_set_folder_short">设置文件夹</string>
+    <string name="shortcut_set_folder_long">设置图片文件夹</string>
 </resources>

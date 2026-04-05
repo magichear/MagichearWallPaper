@@ -17,8 +17,11 @@ public final class FolderPreferenceStore {
                 .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
-    public void saveFolderUri(Uri folderUri) {
-        sharedPreferences.edit().putString(KEY_FOLDER_URI, folderUri.toString()).apply();
+    public boolean saveFolderUri(Uri folderUri) {
+        if (folderUri == null) {
+            return false;
+        }
+        return sharedPreferences.edit().putString(KEY_FOLDER_URI, folderUri.toString()).commit();
     }
 
     public Uri getFolderUri() {
@@ -32,9 +35,5 @@ public final class FolderPreferenceStore {
         } catch (RuntimeException ignored) {
             return null;
         }
-    }
-
-    public void clearFolderUri() {
-        sharedPreferences.edit().remove(KEY_FOLDER_URI).apply();
     }
 }

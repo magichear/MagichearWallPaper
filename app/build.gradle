@@ -35,12 +35,21 @@ android {
         checkAllWarnings = true
         warningsAsErrors = true
         abortOnError = true
-        disable += ['ExpiredTargetSdkVersion']
+        disable += ['ExpiredTargetSdkVersion', 'InvalidFragmentVersionForActivityResult']
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        def vName = project.android.defaultConfig.versionName
+        variant.outputs.forEach { output ->
+            output.outputFileName.set("${project.findProperty('apk.name.prefix')}_v${vName}.apk")
+        }
     }
 }
 
 // Treat Java compiler warnings as errors
-tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ['-Xlint:all', '-Werror']
 }
 

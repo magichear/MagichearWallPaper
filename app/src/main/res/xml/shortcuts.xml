@@ -2,13 +2,25 @@
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
         android:enabled="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_app_icon"
         android:shortcutId="change_wallpaper"
         android:shortcutLongLabel="@string/shortcut_change_wallpaper_long"
         android:shortcutShortLabel="@string/shortcut_change_wallpaper_short">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetClass="com.magichear.wallpaper.ShortcutDispatchActivity"
+            android:targetClass="com.magichear.wallpaper.MainActivity"
+            android:targetPackage="com.magichear.wallpaper" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_app_icon"
+        android:shortcutId="set_folder"
+        android:shortcutLongLabel="@string/shortcut_set_folder_long"
+        android:shortcutShortLabel="@string/shortcut_set_folder_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.magichear.wallpaper.FolderSetupActivity"
             android:targetPackage="com.magichear.wallpaper" />
     </shortcut>
 </shortcuts>
